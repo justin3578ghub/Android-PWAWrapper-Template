@@ -1,43 +1,51 @@
-apply plugin: 'com.android.application'
+plugins {
+    alias(libs.plugins.android.application)
+}
 
 android {
-    compileSdk 31
-    defaultConfig {
-        applicationId "at.cosmosinsurance.online"
-        minSdkVersion 21
-        targetSdkVersion 34
-        versionCode 4
-        versionName "1.1"
-        testInstrumentationRunner "android.support.test.runner.AndroidJUnitRunner"
+    namespace 'com.pwawrapper.template'
+    compileSdk {
+        version = release(36) {
+            minorApiLevel = 1
+        }
     }
+
+    defaultConfig {
+        applicationId "com.pwawrapper.template"
+        minSdk 26
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    
     buildFeatures {
         buildConfig true
     }
+    
     buildTypes {
-        debug {
-            buildConfigField "boolean", "DEBUG", "true"
-            applicationIdSuffix ".debug"
-            debuggable true
-            // other debug configurations
-        }
         release {
-            buildConfigField "boolean", "DEBUG", "false"
-            minifyEnabled true
-            debuggable false
-            proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
-    namespace 'at.cosmosinsurance.online'
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
+    
+   compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
     }
 }
 
 dependencies {
-    implementation 'androidx.appcompat:appcompat:1.4.1'
-    implementation 'androidx.core:core-ktx:1.7.0'
-    implementation 'com.google.android.material:material:1.5.0'
+    implementation 'androidx.appcompat:appcompat:1.7.1'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.1'
+    implementation 'com.google.android.material:material:1.14.0'
+    implementation 'androidx.swiperefreshlayout:swiperefreshlayout:1.2.0'
+    implementation 'androidx.browser:browser:1.10.0'
+    implementation 'androidx.webkit:webkit:1.16.0'
+    implementation 'androidx.core:core:1.18.0'
     testImplementation 'junit:junit:4.13.2'
-    androidTestImplementation 'androidx.test.ext:junit:1.1.3'
-    androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
+    androidTestImplementation 'androidx.test.ext:junit:1.3.0'
+    androidTestImplementation 'androidx.test.espresso:espresso-core:3.7.0'
 }
